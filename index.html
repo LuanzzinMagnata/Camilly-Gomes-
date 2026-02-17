@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camilly Gomes💕</title>
+  <link rel="icon" href="assets/Camilly_5.jpeg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rosa-claro: #fce4ec;
+      --rosa: #f8bbd9;
+      --rosa-medio: #f48fb1;
+      --rosa-escuro: #e91e63;
+      --rosa-forte: #c2185b;
+      --creme: #fdf2f8;
+      --texto: #4a1535;
+      --sombra: rgba(194, 24, 91, 0.2);
+      /* Corinthians */
+      --corinthians-preto: #1a1a1a;
+      --corinthians-branco: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(165deg, #fce4ec 0%, #f8bbd9 30%, #f48fb1 60%, #fce4ec 100%);
+      color: var(--texto);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Partículas / corações suaves */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.2rem;
+      opacity: 0.2;
+      color: var(--rosa-forte);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 25%; animation-delay: 2s; }
+    .heart:nth-child(3) { left: 45%; animation-delay: 1s; }
+    .heart:nth-child(4) { left: 65%; animation-delay: 3s; }
+    .heart:nth-child(5) { left: 85%; animation-delay: 1.5s; }
+    .heart:nth-child(6) { left: 15%; top: 40%; animation-delay: 4s; }
+    .heart:nth-child(7) { left: 75%; top: 30%; animation-delay: 2.5s; }
+    .heart:nth-child(8) { left: 50%; top: 60%; animation-delay: 0.5s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.2; }
+      50% { transform: translateY(-20px) scale(1.1); opacity: 0.35; }
+    }
+
+    /* Faixa Corinthians - listras preto e branco (alvinegra) */
+    .faixa-corinthians {
+      height: 10px;
+      margin: 1.5rem 0;
+      border-radius: 5px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      background: repeating-linear-gradient(
+        90deg,
+        #000000 0px,
+        #000000 15px,
+        #ffffff 15px,
+        #ffffff 30px
+      );
+    }
+
+    /* Escudos do Corinthians - fixos nas LATERAIS do site, com animação */
+    .escudos-lateral {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .escudo-lateral {
+      position: absolute;
+      width: 70px;
+      height: auto;
+      filter: drop-shadow(0 4px 16px rgba(0,0,0,0.25));
+      animation: escudoMove 6s ease-in-out infinite;
+    }
+
+    .escudo-lateral.esq-1 { left: 12px;   top: 18%; animation-delay: 0s; }
+    .escudo-lateral.esq-2 { left: 8px;    top: 48%; animation-delay: 1.5s; }
+    .escudo-lateral.esq-3 { left: 15px;   top: 78%; animation-delay: 3s; }
+    .escudo-lateral.dir-1 { right: 12px;  top: 22%; animation-delay: 0.8s; }
+    .escudo-lateral.dir-2 { right: 8px;   top: 52%; animation-delay: 2.2s; }
+    .escudo-lateral.dir-3 { right: 15px;  top: 82%; animation-delay: 1s; }
+
+    @keyframes escudoMove {
+      0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+      25%      { transform: translateY(-12px) translateX(6px) rotate(3deg); }
+      50%      { transform: translateY(0) translateX(0) rotate(0deg); }
+      75%      { transform: translateY(10px) translateX(-5px) rotate(-2deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 4rem 0 3rem;
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    .hero .subtitulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.2em;
+      text-transform: lowercase;
+      margin-bottom: 0.75rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.25), 0 0 24px rgba(194, 24, 91, 0.4);
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      background: linear-gradient(135deg, rgba(194, 24, 91, 0.5), rgba(233, 30, 99, 0.35));
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 600;
+      color: var(--texto);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero .nome {
+      background: linear-gradient(135deg, var(--rosa-forte), var(--rosa-escuro));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--texto);
+      opacity: 0.9;
+      margin-top: 1rem;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Cartas / seções - rosa predominante + detalhe Corinthians */
+    .carta {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(252, 228, 236, 0.9) 100%);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 32px var(--sombra);
+      border: 1px solid rgba(244, 143, 177, 0.5);
+      animation: fadeInUp 0.8s ease-out backwards;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carta::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      border-radius: 20px 0 0 20px;
+      background: repeating-linear-gradient(
+        180deg,
+        var(--corinthians-preto) 0,
+        var(--corinthians-preto) 3px,
+        var(--corinthians-branco) 3px,
+        var(--corinthians-branco) 6px
+      );
+    }
+
+    .carta:nth-child(2) { animation-delay: 0.2s; }
+    .carta:nth-child(3) { animation-delay: 0.35s; }
+    .carta:nth-child(4) { animation-delay: 0.5s; }
+    .carta:nth-child(5) { animation-delay: 0.65s; }
+
+    .carta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--rosa-forte);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .carta p {
+      line-height: 1.75;
+      color: var(--texto);
+      font-size: 1rem;
+    }
+
+    .carta ul {
+      list-style: none;
+      margin-top: 0.8rem;
+    }
+
+    .carta li {
+      padding: 0.4rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .carta li::before {
+      content: "♥";
+      position: absolute;
+      left: 0;
+      color: var(--rosa-forte);
+      font-size: 0.85rem;
+    }
+
+    /* Assinatura final */
+    .assinatura {
+      text-align: center;
+      padding: 2rem 0;
+      animation: fadeIn 1s ease-out 0.8s backwards;
+    }
+
+    .assinatura .coracao-grande {
+      font-size: 2.5rem;
+      display: inline-block;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .assinatura p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--texto);
+      margin-top: 0.5rem;
+    }
+
+    .assinatura .vai-timao {
+      font-family: 'Quicksand', sans-serif;
+      font-style: normal;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--corinthians-preto);
+      margin-top: 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsivo */
+    @media (max-width: 500px) {
+      .container { padding: 1rem 1rem 3rem; }
+      .hero { padding: 2.5rem 0 2rem; }
+      .carta { padding: 1.5rem 1.2rem; }
+      .escudo-lateral { width: 48px; }
+      .escudo-lateral.esq-1, .escudo-lateral.esq-2, .escudo-lateral.esq-3 { left: 4px; }
+      .escudo-lateral.dir-1, .escudo-lateral.dir-2, .escudo-lateral.dir-3 { right: 4px; }
+    }
+
+    @media (max-width: 380px) {
+      .escudos-lateral { opacity: 0.7; }
+    }
+
+    /* Menu especial - mulher mais linda */
+    .menu-especial {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(252, 228, 236, 0.95) 100%);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 32px var(--sombra);
+      border: 1px solid rgba(244, 143, 177, 0.5);
+      position: relative;
+      overflow: visible;
+    }
+
+    .menu-especial::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      border-radius: 20px 0 0 20px;
+      background: repeating-linear-gradient(
+        180deg,
+        var(--corinthians-preto) 0,
+        var(--corinthians-preto) 3px,
+        var(--corinthians-branco) 3px,
+        var(--corinthians-branco) 6px
+      );
+    }
+
+    .menu-especial h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--rosa-forte);
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .btn-clique-aqui {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto 2rem;
+      padding: 1rem 1.5rem;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--rosa-forte);
+      background: linear-gradient(135deg, rgba(248, 187, 217, 0.5), rgba(244, 143, 177, 0.3));
+      border: 2px solid var(--rosa-medio);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-clique-aqui:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 24px var(--sombra);
+    }
+
+    .galeria-fotos {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .galeria-fotos img {
+      width: 100%;
+      min-height: 180px;
+      aspect-ratio: 3/4;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 2px solid rgba(244, 143, 177, 0.4);
+      box-shadow: 0 4px 12px var(--sombra);
+      background: var(--rosa-claro);
+    }
+
+    @media (max-width: 600px) {
+      .galeria-fotos {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .galeria-fotos img:nth-child(5) {
+        grid-column: span 2;
+        max-width: 50%;
+        justify-self: center;
+      }
+    }
+
+    /* Overlay de parabéns + emojis caindo */
+    .overlay-parabens {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(252, 228, 236, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 2rem;
+    }
+
+    .overlay-parabens.ativo {
+      display: flex;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .msg-parabens {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      font-weight: 600;
+      color: var(--rosa-forte);
+      text-align: center;
+      margin-bottom: 1.5rem;
+      z-index: 2;
+      text-shadow: 0 2px 12px rgba(255,255,255,0.8);
+    }
+
+    .container-emojis-drop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .emoji-drop {
+      position: absolute;
+      will-change: transform;
+      animation: emojiCai 4s ease-out forwards;
+      top: -60px;
+      opacity: 0;
+    }
+
+    @keyframes emojiCai {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      8% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(0, 100vh, 0) rotate(720deg) scale(1);
+        opacity: 0.85;
+      }
+    }
+
+    .emoji-drop.emoji-drift-l { animation-name: emojiCaiL; }
+    .emoji-drop.emoji-drift-r { animation-name: emojiCaiR; }
+
+    @keyframes emojiCaiL {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(0.8); opacity: 0; }
+      8% { opacity: 1; }
+      100% { transform: translate3d(-35px, 100vh, 0) rotate(720deg) scale(1); opacity: 0.85; }
+    }
+    @keyframes emojiCaiR {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(0.8); opacity: 0; }
+      8% { opacity: 1; }
+      100% { transform: translate3d(35px, 100vh, 0) rotate(720deg) scale(1); opacity: 0.85; }
+    }
+
+    .btn-fechar-parabens {
+      margin-top: 1rem;
+      padding: 0.6rem 1.5rem;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(135deg, var(--rosa-forte), var(--rosa-escuro));
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0 4px 16px var(--sombra);
+    }
+
+    .btn-fechar-parabens:hover {
+      transform: scale(1.05);
+    }
+
+    .overlay-parabens .overlay-galeria {
+      margin-top: 1.5rem;
+      max-width: 90vw;
+      z-index: 2;
+      max-height: 40vh;
+      overflow-y: auto;
+    }
+
+    /* Box vídeo / música no final */
+    .box-video {
+      margin-top: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .box-video h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--rosa-forte);
+      margin-bottom: 1rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px var(--sombra);
+      border: 2px solid rgba(244, 143, 177, 0.5);
+      background: var(--rosa-claro);
+    }
+
+    .video-wrapper::before {
+      content: "";
+      display: block;
+      padding-top: 56.25%;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Clique secreto - último coração */
+    .clique-secreto {
+      cursor: pointer;
+      display: inline-block;
+      user-select: none;
+    }
+
+    /* Overlay secreto Luanilly */
+    .overlay-luanilly {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: linear-gradient(160deg, #1a0a0e 0%, #2d1520 40%, #1a0a0e 100%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+    .overlay-luanilly.ativo {
+      display: flex;
+      animation: fadeIn 0.5s ease-out;
+    }
+    .overlay-luanilly .conteudo-secreto {
+      max-width: 1280px;
+      width: 100%;
+      background: linear-gradient(145deg, rgba(253, 242, 248, 0.97), rgba(252, 228, 236, 0.95));
+      border-radius: 24px;
+      padding: 2rem 2rem 2.5rem;
+      box-shadow: 0 24px 64px rgba(194, 24, 91, 0.35), 0 0 0 1px rgba(244, 143, 177, 0.3);
+      position: relative;
+      overflow: visible;
+    }
+    .overlay-luanilly .conteudo-secreto::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--rosa-forte), var(--rosa-escuro), var(--rosa-forte));
+      opacity: 0.8;
+    }
+    .overlay-luanilly .frase-principal {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 4vw, 1.75rem);
+      font-weight: 600;
+      color: var(--rosa-forte);
+      text-align: center;
+      margin-bottom: 1.5rem;
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+    }
+    .overlay-luanilly .fotos-luanilly-wrapper {
+      position: relative;
+      margin-bottom: 1.75rem;
+      padding: 2.5rem 1rem;
+    }
+    .overlay-luanilly .fotos-luanilly-wrapper .emojis-romanticos {
+      position: absolute;
+      pointer-events: none;
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      opacity: 0.9;
+      z-index: 2;
+    }
+    .overlay-luanilly .fotos-luanilly-wrapper .emojis-romanticos.e1 { top: 0; left: 8%; }
+    .overlay-luanilly .fotos-luanilly-wrapper .emojis-romanticos.e2 { top: 5%; right: 12%; }
+    .overlay-luanilly .fotos-luanilly-wrapper .emojis-romanticos.e3 { bottom: 10%; left: 5%; }
+    .overlay-luanilly .fotos-luanilly-wrapper .emojis-romanticos.e4 { bottom: 8%; right: 8%; }
+    .overlay-luanilly .fotos-luanilly-wrapper .emojis-romanticos.e5 { top: 50%; left: 0; transform: translateY(-50%); }
+    .overlay-luanilly .fotos-luanilly-wrapper .emojis-romanticos.e6 { top: 50%; right: 0; transform: translateY(-50%); }
+    .overlay-luanilly .fotos-luanilly-wrapper .emojis-romanticos.e7 { top: 15%; left: 50%; transform: translateX(-50%); }
+    .overlay-luanilly .fotos-luanilly-wrapper .emojis-romanticos.e8 { bottom: 15%; left: 50%; transform: translateX(-50%); }
+    .overlay-luanilly .fotos-luanilly {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .overlay-luanilly .fotos-luanilly img {
+      width: 100%;
+      min-height: 320px;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 2px solid rgba(244, 143, 177, 0.5);
+      box-shadow: 0 8px 24px var(--sombra);
+      background: rgba(255, 255, 255, 0.5);
+    }
+    @media (max-width: 900px) {
+      .overlay-luanilly .fotos-luanilly {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+      }
+      .overlay-luanilly .fotos-luanilly img {
+        min-height: 280px;
+        max-height: 420px;
+      }
+    }
+
+    /* Overlay Luanilly — mobile: mensagem visível e tudo encaixado */
+    @media (max-width: 768px) {
+      .overlay-luanilly {
+        align-items: flex-start;
+        justify-content: center;
+        padding: 1rem 0.75rem 2rem;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .overlay-luanilly .conteudo-secreto {
+        max-width: 100%;
+        margin: auto;
+        padding: 1.5rem 1.25rem 2rem;
+        min-height: auto;
+      }
+      .overlay-luanilly .frase-principal {
+        font-size: 1.35rem;
+        margin-bottom: 1.25rem;
+        padding: 0 0.25rem;
+        flex-shrink: 0;
+      }
+      .overlay-luanilly .fotos-luanilly-wrapper {
+        padding: 1.25rem 0.5rem;
+        margin-bottom: 1.25rem;
+      }
+      .overlay-luanilly .fotos-luanilly img {
+        min-height: 220px;
+        max-height: 360px;
+      }
+      .overlay-luanilly .btn-fechar-secreto {
+        margin-top: 1rem;
+      }
+    }
+    .overlay-luanilly .menu-romantico {
+      border-top: 1px solid rgba(244, 143, 177, 0.35);
+      padding-top: 1.25rem;
+    }
+    .overlay-luanilly .menu-romantico h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--rosa-forte);
+      margin-bottom: 1rem;
+      text-align: center;
+      font-weight: 600;
+    }
+    .overlay-luanilly .menu-romantico ul {
+      list-style: none;
+    }
+    .overlay-luanilly .menu-romantico li {
+      position: relative;
+      padding: 0.5rem 0 0.5rem 1.75rem;
+      font-size: 0.95rem;
+      color: var(--texto);
+      line-height: 1.5;
+    }
+    .overlay-luanilly .menu-romantico li::before {
+      content: "♥";
+      position: absolute;
+      left: 0;
+      color: var(--rosa-forte);
+      font-size: 0.85rem;
+    }
+    .overlay-luanilly .btn-fechar-secreto {
+      display: block;
+      margin: 1.5rem auto 0;
+      padding: 0.6rem 1.8rem;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(135deg, var(--rosa-forte), var(--rosa-escuro));
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px var(--sombra);
+    }
+    .overlay-luanilly .btn-fechar-secreto:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true">
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+  </div>
+
+  <!-- Escudos do Corinthians fixos nas laterais -->
+  <div class="escudos-lateral" aria-hidden="true">
+    <img src="assets/Corinthians_simbolo.png" alt="" class="escudo-lateral esq-1" width="70" height="70">
+    <img src="assets/Corinthians_simbolo.png" alt="" class="escudo-lateral esq-2" width="70" height="70">
+    <img src="assets/Corinthians_simbolo.png" alt="" class="escudo-lateral esq-3" width="70" height="70">
+    <img src="assets/Corinthians_simbolo.png" alt="" class="escudo-lateral dir-1" width="70" height="70">
+    <img src="assets/Corinthians_simbolo.png" alt="" class="escudo-lateral dir-2" width="70" height="70">
+    <img src="assets/Corinthians_simbolo.png" alt="" class="escudo-lateral dir-3" width="70" height="70">
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <p class="subtitulo">para uma branquela especial</p>
+      <h1>Para <span class="nome">Camilly Gomes </span></h1>
+      <p>Um cantinho na internet só pra você (e um pouco de nós), com um pouco do que você significa pra mim.</p>
+      <div class="faixa-corinthians" aria-hidden="true"></div>
+    </section>
+
+    <section class="carta">
+      <h2>Por que você é especial</h2>
+      <p>Muitas vezes sou péssimo com as palavras, mas algumas coisas são certas:</p>
+      <ul>
+        <li>Só de estar ao seu lado o clima já fica mais leve</li>
+        <li>Seu sorriso é o mais lindo e incônico que tem</li>
+        <li>Odeia toque físico mas tem o melhor abraço do mundo</li>
+        <li>Tem o cabelo mais perfeito de todo esse planeta</li>
+        <li>Me dedico cada dia mais pra te conquistar e ter você ao meu lado</li>
+      </ul>
+    </section>
+
+    <section class="carta">
+      <h2>O que eu quero te dizer</h2>
+      <p>Fiz esse site pra você saber que como você é lembrada, admirada e que tem um lugar muito especial no meu coração. <br>
+        Meu primeiro site do 0, mesmo que sendo apenas um teste, não veio mais nada na cabeça além de falar sobre você, espero que a gente continue construindo bons momentos juntos sempre.</p>
+    </section>
+
+    <section class="carta">
+      <h2>Um pouco de gratidão</h2>
+      <p>Obrigado Dona Roseli por ter colocado essa menina incrível no mundo, obrigado mãe e pai por terem me feito na merma época dela, obrigado Coach Academia por ter sido o início de tudo, obrigado Deus por permitir tudo isso acontecer e obrigado a você Camilly por me fazer sentir o cara mais sortudo do mundo toda vez.</p>
+    </section>
+
+    <section class="menu-especial carta">
+      <h2>Um cantinho só pra você</h2>
+      <button type="button" class="btn-clique-aqui" id="btnMulherMaisLinda" aria-label="Clique aqui somente se você for a mulher mais linda desse mundo">
+        (CLIQUE AQUI SOMENTE SE VOCÊ FOR A MULHER MAIS LINDA DESSE MUNDO)
+      </button>
+    </section>
+
+    <section class="carta box-video">
+      <h2>NÃO PODIA FALTAR 🎵</h2>
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/GwccKjN3OWY?rel=0" title="Música para a Camilly" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <div class="faixa-corinthians" aria-hidden="true"></div>
+    <section class="assinatura">
+      <span class="coracao-grande" aria-hidden="true">💕</span>
+      <p>Com carinho, sempre.</p>
+      <p class="vai-timao">Vai Corinthians! 🖤<span class="clique-secreto" id="cliqueSecreto" role="button" aria-label="Clique secreto">🤍</span></p>
+    </section>
+  </div>
+
+  <!-- Overlay Parabéns + emojis em drop + fotos -->
+  <div class="overlay-parabens" id="overlayParabens">
+    <div class="container-emojis-drop" id="containerEmojis"></div>
+    <p class="msg-parabens">Parabéns Camilly, é você mermo! 🏆🎉</p>
+    <button type="button" class="btn-fechar-parabens" id="btnFecharParabens">Fechar</button>
+    <div class="galeria-fotos overlay-galeria">
+      <img src="assets/Camilly_1.jpeg" alt="Foto 1 da Camilly">
+      <img src="assets/Camilly_2.jpeg" alt="Foto 2 da Camilly">
+      <img src="assets/Camilly_3.jpeg" alt="Foto 3 da Camilly">
+      <img src="assets/Camilly_4.jpeg" alt="Foto 4 da Camilly">
+      <img src="assets/Camilly_5.jpeg" alt="Foto 5 da Camilly">
+    </div>
+  </div>
+
+  <!-- Overlay secreto Luanilly -->
+  <div class="overlay-luanilly" id="overlayLuanilly">
+    <div class="conteudo-secreto">
+      <p class="frase-principal">você ainda vai ser a mãe dos meus filhos</p>
+      <div class="fotos-luanilly-wrapper">
+        <span class="emojis-romanticos e1" aria-hidden="true">💕</span>
+        <span class="emojis-romanticos e2" aria-hidden="true">💖</span>
+        <span class="emojis-romanticos e3" aria-hidden="true">🌹</span>
+        <span class="emojis-romanticos e4" aria-hidden="true">💗</span>
+        <span class="emojis-romanticos e5" aria-hidden="true">✨</span>
+        <span class="emojis-romanticos e6" aria-hidden="true">💝</span>
+        <span class="emojis-romanticos e7" aria-hidden="true">❤️</span>
+        <span class="emojis-romanticos e8" aria-hidden="true">💑</span>
+        <div class="fotos-luanilly">
+          <img src="assets/Luanilly_1.jpeg" alt="Luan e Camilly">
+          <img src="assets/Luanilly_2.jpeg" alt="Luan e Camilly">
+        </div>
+      </div>
+      <button type="button" class="btn-fechar-secreto" id="btnFecharSecreto">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var emojis = ['🏆', '🎉', '🎊', '🥳', '🎈', '✨', '🌟', '💕', '🎁', '👑', '⭐', '💫', '🎀', '💖', '🌈', '🦋', '💝', '🎂', '🍾', '🎆'];
+      var btn = document.getElementById('btnMulherMaisLinda');
+      var overlay = document.getElementById('overlayParabens');
+      var container = document.getElementById('containerEmojis');
+      var btnFechar = document.getElementById('btnFecharParabens');
+
+      function criarEmojiDrop() {
+        var el = document.createElement('span');
+        el.className = 'emoji-drop' + (Math.random() > 0.5 ? ' emoji-drift-l' : ' emoji-drift-r');
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.fontSize = (1.2 + Math.random() * 1.6) + 'rem';
+        el.style.animationDuration = (3.5 + Math.random() * 2.5) + 's';
+        el.style.animationDelay = Math.random() * 5 + 's';
+        return el;
+      }
+
+      btn.addEventListener('click', function () {
+        overlay.classList.add('ativo');
+        container.innerHTML = '';
+        var total = 65;
+        for (var i = 0; i < total; i++) {
+          container.appendChild(criarEmojiDrop());
+        }
+      });
+
+      btnFechar.addEventListener('click', function () {
+        overlay.classList.remove('ativo');
+        container.innerHTML = '';
+      });
+
+      var cliqueSecreto = document.getElementById('cliqueSecreto');
+      var overlayLuanilly = document.getElementById('overlayLuanilly');
+      var btnFecharSecreto = document.getElementById('btnFecharSecreto');
+      if (cliqueSecreto) {
+        cliqueSecreto.addEventListener('click', function () {
+          overlayLuanilly.classList.add('ativo');
+        });
+      }
+      if (btnFecharSecreto) {
+        btnFecharSecreto.addEventListener('click', function () {
+          overlayLuanilly.classList.remove('ativo');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
